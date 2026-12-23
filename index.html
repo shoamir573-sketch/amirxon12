@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>IELTS на русском: новогодняя подготовка</title>
+<meta name="claude:search" content="Белый новогодний сайт для подготовки к IELTS на русском. Тесты Reading и задания Writing с обратным таймером, экран разделён на текст и вопросы. Есть вход, профиль ученика и панель администратора, где можно добавлять тесты.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Onest:wght@400;500;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--r:#b3202f;--g:#1d5c3a;--au:#c9a227;--ink:#1d2530;--mut:#5f6873;--ln:#e8e4df;--soft:#faf8f6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Onest,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:10}
+header{background:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:9}
+header::after{content:"";display:block;height:9px;background:radial-gradient(circle at 10px 4px,var(--r) 3px,transparent 4px) 0 0/60px 9px,radial-gradient(circle at 30px 4px,var(--au) 3px,transparent 4px) 0 0/60px 9px,radial-gradient(circle at 50px 4px,var(--g) 3px,transparent 4px) 0 0/60px 9px;border-bottom:1px solid var(--ln)}
+.bar{max-width:1100px;margin:auto;padding:8px 18px;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.logo{font:800 20px Fraunces,serif;margin-right:auto;color:var(--r);text-decoration:none}
+nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+nav a{padding:6px 13px;border-radius:99px;color:var(--mut);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--g)}nav a.on{background:var(--g);color:#fff}
+nav a.me{border:1px solid var(--ln);color:var(--ink)}
+main{max-width:1100px;margin:auto;padding:26px 18px 50px}
+main.wide{max-width:none;padding:0}
+h1,h2,h3{font-family:Fraunces,serif;color:var(--g);line-height:1.2}
+h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px;letter-spacing:-.01em}
+h2{font-size:24px;margin:32px 0 12px}h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px}.lead{font-size:18px;color:var(--mut);max-width:60ch}.hint{font-size:14px;color:var(--mut)}
+.hero{position:relative;overflow:hidden;border:1px solid var(--ln);border-radius:18px;padding:34px 28px;background:linear-gradient(#fff,var(--soft))}
+.hero h1{color:var(--r)}.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-20px;color:#b9d3e6;font-style:normal;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(340px) rotate(180deg)}}
+@media(prefers-reduced-motion:reduce){.snow i{animation:none;top:30px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.box{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:18px}
+.card{border-left:6px solid var(--r)}.card:nth-child(even){border-left-color:var(--g)}
+.tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;background:#f6ecd0;color:#6b5410;font-weight:500;margin-right:6px}
+button,.btn{font:inherit;font-weight:500;background:var(--r);color:#fff;border:0;border-radius:8px;padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{filter:brightness(.88)}
+button.sec,.btn.sec{background:#fff;color:var(--g);border:1px solid var(--g)}button.sec:hover{background:#eef6f1}
+button.dg{background:#fff;color:var(--r);border:1px solid var(--r);padding:4px 10px}
+:focus-visible{outline:3px solid var(--au);outline-offset:2px}
+.tbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--ln);background:var(--soft)}
+.tbar .t{margin-right:auto}
+.tmr{font:800 24px Fraunces,serif;font-variant-numeric:tabular-nums;border:2px solid var(--g);color:var(--g);border-radius:99px;padding:0 16px;background:#fff}
+.tmr.warn{border-color:var(--r);color:var(--r)}
+.split{display:grid;grid-template-columns:1fr 1fr;height:calc(100dvh - 142px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:420px}
+.pane{overflow:auto;padding:22px 26px}
+.pane+.pane{border-left:1px solid var(--ln);background:var(--soft)}
+.split.paused .pane{filter:blur(7px);pointer-events:none;user-select:none}
+.txt{font:17px/1.8 Literata,Georgia,serif}.txt h2{margin-top:0}
+.txt .s{cursor:pointer;border-radius:3px}.txt .s.h{background:#ffe27a}
+@media(max-width:760px){.split{display:block;height:auto}.pane{overflow:visible;padding:18px}.pane+.pane{border-left:0;border-top:1px solid var(--ln)}}
+.q{padding:12px 0;border-top:1px solid var(--ln)}.q:first-of-type{border-top:0}
+.q label{display:block;padding:2px 0;cursor:pointer}
+input[type=text],input[type=password],select,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid #cfc9c1;border-radius:8px;padding:8px 10px;max-width:100%}
+textarea{width:100%;min-height:340px;resize:vertical;font-family:Literata,Georgia,serif;line-height:1.7}
+.res{font-size:14px;margin-top:4px}.res.ok{color:var(--g)}.res.no{color:var(--r)}
+.score{font:800 22px Fraunces,serif;color:var(--g);margin:12px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.wc{margin-left:auto;font-weight:700}.wc.low{color:var(--r)}.wc.ok{color:var(--g)}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:380px;background:#fff}
+th,td{border:1px solid var(--ln);padding:7px 10px;text-align:left}th{background:var(--soft)}
+details{border:1px solid var(--ln);border-radius:10px;padding:10px 16px;margin-bottom:8px;background:#fff}
+summary{cursor:pointer;font-weight:500}details ul{margin:10px 0 0;padding-left:20px}
+code{background:#f1ede8;padding:1px 6px;border-radius:5px}
+.fm{max-width:380px;margin:30px auto}.fm input{width:100%;margin:4px 0 12px}
+.err{color:var(--r);font-size:14px;min-height:20px}
+.stat{display:flex;gap:14px;flex-wrap:wrap}.stat .box{flex:1;min-width:130px;text-align:center}.stat b{font:800 30px Fraunces,serif;color:var(--r);display:block}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:20px}
+:root[data-xmas="off"]{--r:#2a5bd7;--g:#1d2530;--au:#8a94a8}
+:root[data-xmas="off"] header::after{background:none;height:0}
+:root[data-xmas="off"] .snow,:root[data-xmas="off"] .xm{display:none}
+.tabs{display:flex;gap:6px;margin-bottom:14px}.tabs button{flex:1}
+#xt{padding:5px 12px;font-size:14px;margin-left:6px}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="#home"><span class="xm">🎄 </span>IELTS на русском</a><nav id="nav"></nav><button class="sec" id="xt" aria-pressed="true"></button></div></header>
+<main id="app"></main>
+<footer>Удачи на экзамене!<span class="xm"> С наступающим Новым годом! ❄</span></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ADMIN_H='548b16a39d113135989ecab8f4bcc1ff965fe66c148b237d997787e523ae6550';
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ielts|'+s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+{const us=st.get('ie.users',[]);if(!us.some(u=>u.role=='admin'))us.unshift({n:'admin',role:'admin'});st.set('ie.users',us.map(u=>u.role=='admin'?{n:u.n,role:'admin'}:u))}
+const me=()=>{const n=st.get('ie.me');return st.get('ie.users',[]).find(u=>u.n===n)||null};
+const fmtD=()=>new Date().toLocaleDateString('ru-RU');
+
+/* ---------- данные ---------- */
+const tf=(q,a,e)=>({t:'tfng',q,a,e}),mc=(q,o,a,e)=>({t:'mc',q,o,a,e}),gp=(q,a,e)=>({t:'gap',q,a,e});
+const BASE=[
+{id:'b1',title:'Urban beekeeping',time:20,p:"Over the past decade, keeping bees on city rooftops has become surprisingly popular.|In London, the number of registered hives rose from around 1,000 in 2008 to more than 6,000 a decade later.|Supporters argue that cities offer bees a wider variety of flowers than monoculture farmland, where a single crop may bloom for only a few weeks.|Gardens, parks and balconies provide nectar from spring until autumn.|However, some ecologists warn that too many hives can harm wild pollinators, since honeybees compete with native species for limited food.|They recommend that city councils monitor hive density before approving new projects.|Beekeepers, meanwhile, say that their hobby raises public awareness of environmental issues and encourages residents to plant more flowers.".split('|'),
+q:[tf('Between 2008 and 2018, the number of registered hives in London increased.','T','С 1 000 до более 6 000 за десять лет — рост.'),
+tf('Farmland always provides bees with more flowers than cities do.','F','Текст говорит обратное: города дают больше разнообразия.'),
+tf('Honey produced in cities is of higher quality than countryside honey.','NG','О качестве мёда в тексте ничего нет.'),
+mc('Ecologists suggest that city councils should',['ban all rooftop hives.','check how many hives there are before allowing new ones.','pay residents to plant flowers.'],1,'«monitor hive density before approving» = проверять плотность ульев заранее.'),
+gp('Bees in the city can find nectar from spring until ______ . (одно слово)',['autumn','fall'],'«nectar from spring until autumn».'),
+tf('Beekeepers say their hobby helps people notice environmental problems.','T','«raises public awareness of environmental issues».')]},
+{id:'b2',title:'The rise of remote work',time:20,p:"Before 2020, only about five percent of employees in Europe worked from home on a regular basis.|The pandemic forced millions of companies to change their approach almost overnight.|Many managers were surprised to find that productivity did not fall, and in some teams it actually improved.|Workers reported saving an average of one hour a day because they no longer had to commute.|Nevertheless, surveys show that many employees feel isolated, and younger staff in particular miss learning from colleagues in the office.|As a result, a growing number of firms now prefer a hybrid model, with two or three days at home each week.|Property experts predict that demand for large city-centre offices will continue to decline.".split('|'),
+q:[tf('Before 2020, most European employees worked from home.','F','Только около 5 % — меньшинство.'),
+tf('Productivity improved in some teams during the pandemic.','T','«in some teams it actually improved».'),
+tf('Remote workers earn higher salaries than office workers.','NG','О зарплатах в тексте ничего нет.'),
+mc('According to the text, younger staff',['dislike the hybrid model.','miss learning from colleagues.','commute for longer than others.'],1,'«younger staff in particular miss learning from colleagues».'),
+gp('Workers saved about one ______ a day by not commuting. (одно слово)',['hour'],'«one hour a day».'),
+mc('The hybrid model means employees',['work from home every day.','never visit the office.','spend a few days a week at home.'],2,'«two or three days at home each week».')]},
+{id:'b3',title:'Plastic in the oceans',time:20,p:"Every year, between eight and twelve million tonnes of plastic enter the world’s oceans.|Most of it comes from land, carried by rivers or blown from rubbish dumps near the coast.|Over time, sunlight and waves break large items into microplastics, tiny particles smaller than five millimetres.|Scientists have found these particles in sea salt, in fish and even in rainwater.|Some countries have introduced charges for plastic bags, and the use of single-use bags in England fell by about 95 percent after a small fee was introduced.|Environmental groups, however, argue that voluntary measures are not enough and call for international rules on plastic production.|Researchers are also developing materials made from seaweed that dissolve harmlessly in water.".split('|'),
+q:[tf('Most ocean plastic originates on land.','T','«Most of it comes from land».'),
+tf('Microplastics are larger than five millimetres.','F','Они меньше пяти миллиметров.'),
+tf('Seaweed packaging is already sold in most supermarkets.','NG','Текст говорит лишь о разработках.'),
+gp('Plastic bag use in England fell by about ______ percent. (число)',['95','ninety-five'],'«fell by about 95 percent».'),
+mc('Environmental groups want',['a ban on all fishing.','international rules on production.','voluntary measures only.'],1,'«call for international rules on plastic production».'),
+gp('Microplastics have been found in sea salt, fish and ______ . (одно слово)',['rainwater'],'«even in rainwater».')]}];
+const WT=[
+{id:'w1',n:'Task 1: транспорт',min:150,time:20,p:'The table shows the percentage of residents who used public transport at least once a week in three cities in 2000 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',tb:[['Город','2000','2020'],['Лондон','48%','61%'],['Москва','72%','69%'],['Сидней','35%','44%']]},
+{id:'w2',n:'Task 1: интернет',min:150,time:20,p:'The table shows the percentage of households with internet access in four countries in 2005 and 2022. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',tb:[['Страна','2005','2022'],['Япония','65%','93%'],['Бразилия','14%','82%'],['Германия','62%','94%'],['Индия','2%','55%']]},
+{id:'w3',n:'Task 2: иностранный язык',min:250,time:40,p:'Some people think that children should start learning a foreign language at primary school. Others believe it is better to start at secondary school. Discuss both views and give your own opinion.'},
+{id:'w4',n:'Task 2: города',min:250,time:40,p:'More and more people are moving from villages to big cities. What are the reasons for this trend? Do the advantages of living in a city outweigh the disadvantages?'},
+{id:'w5',n:'Task 2: технологии',min:250,time:40,p:'Some people believe that technology makes children less creative. To what extent do you agree or disagree?'}];
+const tests=()=>[...BASE,...st.get('ie.ct',[])];
+
+/* ---------- таймер ---------- */
+let T=null;
+function Timer(total,el,done){let left=total,end=0,id=null;
+ const show=()=>{el.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');el.classList.toggle('warn',left<=300)};
+ const stop=()=>{clearInterval(id);id=null};
+ const tick=()=>{left=Math.max(0,Math.round((end-Date.now())/1000));show();if(!left){stop();done()}};
+ show();return{start(){if(id||!left)return;end=Date.now()+left*1000;id=setInterval(tick,250)},stop,get on(){return!!id},get used(){return total-left}}}
+const pz=(t,btn,box)=>{if(t.on){t.stop();btn.textContent='Продолжить';box.classList.add('paused')}else{t.start();btn.textContent='Пауза';box.classList.remove('paused')}};
+
+/* ---------- результаты ---------- */
+const addRes=r=>{const u=me();if(!u)return false;const a=st.get('ie.res',[]);a.push({u:u.n,d:fmtD(),...r});st.set('ie.res',a);return true};
+const myRes=()=>st.get('ie.res',[]).filter(r=>r.u===(me()||{}).n);
+const rows=(a,all)=>a.length?`<div class="wrap"><table><tr>${all?'<th>Ученик</th>':''}<th>Дата</th><th>Раздел</th><th>Задание</th><th>Итог</th></tr>${a.slice().reverse().map(r=>`<tr>${all?`<td>${esc(r.u)}</td>`:''}<td>${r.d}</td><td>${r.k}</td><td>${esc(r.title)}</td><td>${r.k=='Reading'?r.s+' из '+r.m:r.s+' слов'}</td></tr>`).join('')}</table></div>`:'<p class="hint">Пока ничего нет. Пройдите первый тест!</p>';
+
+/* ---------- страницы ---------- */
+const rad=(i,v,l)=>`<label><input type="radio" name="q${i}" value="${v}"> ${l}</label>`;
+const qh=(x,i)=>`<div class="q"><b>${i+1}.</b> ${esc(x.q)}${x.t=='tfng'?[['T','True'],['F','False'],['NG','Not Given']].map(o=>rad(i,o[0],o[1])).join(''):x.t=='mc'?x.o.map((o,j)=>rad(i,j,'ABCDEF'[j]+'. '+esc(o))).join(''):`<div><input type="text" name="q${i}" autocomplete="off" aria-label="Ответ"></div>`}<div class="res" id="r${i}"></div></div>`;
+const ansTxt=x=>x.t=='gap'?x.a[0]:x.t=='mc'?'ABCDEF'[x.a]:x.a;
+const parseQ=txt=>txt.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split('|').map(s=>s.trim());
+ if(p[0]=='tfng'&&['T','F','NG'].includes(p[2]))return{t:'tfng',q:p[1],a:p[2],e:''};
+ if(p[0]=='gap'&&p[1]&&p[2])return{t:'gap',q:p[1],a:p[2].toLowerCase().split('/').map(s=>s.trim()),e:''};
+ if(p[0]=='mc'&&p[2]){const o=p[2].split(';').map(s=>s.trim()),a=+p[3]-1;if(o.length>1&&o[a])return{t:'mc',q:p[1],o,a,e:''}}
+ return null});
+const card=(h,t,id,k)=>`<div class="box card"><h3>${esc(h)}</h3><p>${t}</p><div class="row"><a class="btn" href="#${id}">Начать</a></div></div>`;
+const V={
+home(){return `<div class="hero"><div class="snow" id="snow"></div><h1>Готовимся к IELTS<span class="xm"> к Новому году</span></h1>
+<p class="lead">Объяснения — на русском, задания — на английском, как на настоящем экзамене. Войдите, чтобы сохранять результаты.</p>
+<div class="row"><a class="btn" href="#reading">Reading</a><a class="btn sec" href="#writing">Writing</a>${me()?'':'<a class="btn sec" href="#login">Войти</a>'}</div></div>
+<h2>Как устроен экзамен</h2><div class="wrap"><table><tr><th>Раздел</th><th>Время</th><th>Что нужно сделать</th></tr><tr><td>Reading</td><td>60 мин</td><td>3 текста, 40 вопросов</td></tr><tr><td>Writing</td><td>60 мин</td><td>Task 1 (от 150 слов) и Task 2 (от 250 слов)</td></tr><tr><td>Listening</td><td>30 мин</td><td>скоро на сайте</td></tr><tr><td>Speaking</td><td>11–14 мин</td><td>скоро на сайте</td></tr></table></div>`},
+reading(){const r=myRes();return `<h1>Reading</h1><p class="lead">В экзамене 3 текста за 60 минут: около 20 минут на текст. Экран делится пополам: слева текст, справа вопросы.</p>
+<details open><summary>True / False / Not Given</summary><ul><li><b>True</b> — текст прямо подтверждает утверждение, часто другими словами.</li><li><b>False</b> — текст ему противоречит.</li><li><b>Not Given</b> — в тексте об этом нет информации. Свои знания не используйте.</li><li>Слова-ловушки: <code>always</code>, <code>all</code>, <code>never</code>, <code>only</code>.</li></ul></details>
+<details><summary>Пропуски и варианты ответа</summary><ul><li>Следите за лимитом слов и пишите слово ровно как в тексте.</li><li>Неверные варианты часто повторяют слова из текста, но меняют смысл.</li><li>Сложный вопрос пропустите и вернитесь к нему.</li></ul></details>
+<h2>Тесты</h2><div class="grid">${tests().map(t=>{const b=r.filter(x=>x.id==t.id).sort((a,b)=>b.s-a.s)[0];return card(t.title,`<span class="tag">${t.time} мин</span><span class="tag">${t.q.length} вопросов</span>${b?`<br><span class="hint">Лучший результат: ${b.s} из ${b.m}</span>`:''}`,'test-'+t.id)}).join('')}</div>`},
+test(id){const t=tests().find(x=>x.id==id);if(!t)return '<h1>Тест не найден</h1><a class="btn" href="#reading">К списку</a>';
+ return `<div class="tbar"><div class="t"><b>${esc(t.title)}</b> <span class="hint">Reading</span></div><div class="tmr" id="tm"></div><button class="sec" id="pz">Пауза</button><button id="chk">Проверить ответы</button><button class="sec" id="rst">Начать заново</button></div>
+<div class="split" id="sp"><section class="pane txt"><h2>${esc(t.title)}</h2><p class="hint">Нажимайте на предложения, чтобы выделить их маркером.</p><p>${t.p.map((s,i)=>`<span class="s">${esc(s)}</span>`).join(' ')}</p></section>
+<section class="pane">${t.q.map(qh).join('')}<div class="score" id="sc"></div></section></div>`},
+writing(){const r=myRes();return `<h1>Writing</h1><p class="lead">Два задания за 60 минут: около 20 минут на Task 1 и 40 на Task 2. Task 2 даёт больше баллов.</p>
+<details open><summary>Структура Task 1</summary><ul><li>Введение: перефразируйте задание.</li><li>Overview: 2 главных тренда, без цифр.</li><li>Два абзаца с деталями: сгруппируйте и сравните цифры.</li></ul></details>
+<details><summary>Структура Task 2</summary><ul><li>Введение: тема и ваша позиция.</li><li>Два основных абзаца: аргумент, объяснение, пример.</li><li>Заключение: позиция другими словами. Ответьте на все части вопроса.</li></ul></details>
+<details><summary>Полезные фразы</summary><ul><li>Сравнение: <code>whereas</code>, <code>in contrast</code>, <code>similarly</code></li><li>Динамика: <code>rose sharply</code>, <code>remained stable</code>, <code>peaked at</code></li><li>Мнение: <code>In my opinion…</code>, <code>I firmly believe that…</code></li><li>Вывод: <code>In conclusion, …</code>, <code>To sum up, …</code></li></ul></details>
+<h2>Задания</h2><div class="grid">${WT.map(t=>card(t.n,`<span class="tag">${t.time} мин</span><span class="tag">от ${t.min} слов</span>`,'write-'+t.id)).join('')}</div>`},
+write(id){const t=WT.find(x=>x.id==id);if(!t)return '<h1>Задание не найдено</h1><a class="btn" href="#writing">К списку</a>';
+ return `<div class="tbar"><div class="t"><b>${t.n}</b> <span class="hint">Writing</span></div><div class="tmr" id="tm"></div><button class="sec" id="pz">Пауза</button><button id="sv">Сдать работу</button></div>
+<div class="split" id="sp"><section class="pane txt"><h2>${t.n}</h2><p>${t.p}</p>${t.tb?`<div class="wrap"><table>${t.tb.map((r,i)=>'<tr>'+r.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('')}</table></div>`:''}<p class="hint">Рекомендуемое время: ${t.time} мин. Минимум ${t.min} слов.</p></section>
+<section class="pane"><textarea id="ed" placeholder="Пишите ответ здесь…" lang="en" spellcheck="true"></textarea><div class="row"><span class="wc" id="wc"></span><button class="sec" id="clr">Очистить</button></div><div class="res" id="msg"></div><p class="hint">Черновик сохраняется в браузере автоматически.</p></section></div>`},
+login(){return `<div class="fm box"><div class="tabs"><button id="tu">Ученик</button><button class="sec" id="ta">Администратор</button></div><h1 id="lt">Вход ученика</h1><label>Имя<input type="text" id="un" autocomplete="username"></label><label>Пароль<input type="password" id="pw" autocomplete="current-password"></label><div class="err" id="er"></div><div class="row"><button id="go">Войти</button><button class="sec" id="sw">Создать аккаунт</button></div><p class="hint" id="hn"></p></div>`},
+profile(){const u=me();if(!u){location.hash='login';return ''}const r=myRes(),rd=r.filter(x=>x.k=='Reading'),av=rd.length?Math.round(rd.reduce((a,x)=>a+x.s/x.m,0)/rd.length*100):0;
+ let h=`<div class="row"><h1 style="margin:0">${u.role=='admin'?'Администратор':'Профиль'}: ${esc(u.n)}</h1><button class="sec" id="out" style="margin-left:auto">Выйти</button></div>
+<div class="stat"${u.role=='admin'?' style="display:none"':''}><div class="box"><b>${rd.length}</b>тестов Reading</div><div class="box"><b>${av}%</b>средний балл</div><div class="box"><b>${r.length-rd.length}</b>работ Writing</div></div>${u.role=='admin'?'':'<h2>Мои результаты</h2>'+rows(r)}`;
+ if(u.role=='admin'){const us=st.get('ie.users',[]),all=st.get('ie.res',[]),ct=st.get('ie.ct',[]);
+  h+=`<h2>Панель администратора</h2><h3>Ученики</h3><div class="wrap"><table><tr><th>Имя</th><th>Роль</th><th>Попыток</th><th></th></tr>${us.map(x=>`<tr><td>${esc(x.n)}</td><td>${x.role}</td><td>${all.filter(a=>a.u==x.n).length}</td><td>${x.role=='admin'?'':`<button class="dg" data-du="${esc(x.n)}">Удалить</button>`}</td></tr>`).join('')}</table></div>
+<h3 style="margin-top:20px">Результаты всех учеников</h3>${rows(all,1)}
+<h3 style="margin-top:20px">Свои тесты</h3>${ct.length?ct.map(t=>`<div class="row"><span>${esc(t.title)} (${t.q.length} вопросов)</span><button class="dg" data-dt="${t.id}">Удалить</button></div>`).join(''):'<p class="hint">Своих тестов пока нет.</p>'}
+<h3 style="margin-top:20px">Добавить тест Reading</h3><div class="box"><div class="row"><input type="text" id="nt" placeholder="Название"><input type="text" id="nm" value="20" size="3" aria-label="Минут"> мин</div>
+<textarea id="np" style="min-height:120px" placeholder="Текст: каждое предложение с новой строки"></textarea>
+<textarea id="nq" style="min-height:120px;margin-top:8px" placeholder="Вопросы, по одному в строке:&#10;tfng|Statement here.|T&#10;gap|The sky is ______ .|blue/azure&#10;mc|Question?|Option 1;Option 2;Option 3|2"></textarea>
+<div class="err" id="ne"></div><button id="ad">Добавить тест</button></div>`}
+ return h}};
+
+/* ---------- логика ---------- */
+const I={
+home(){const s=$('#snow');for(let i=0;i<22;i++){const e=document.createElement('i');e.textContent='❄';e.style.cssText=`left:${Math.random()*100}%;font-size:${10+Math.random()*14}px;animation-duration:${6+Math.random()*7}s;animation-delay:-${Math.random()*10}s`;s.appendChild(e)}},
+test(id){const t=tests().find(x=>x.id==id);if(!t)return;$$('.txt .s').forEach(s=>s.onclick=()=>s.classList.toggle('h'));
+ let done=false;const sp=$('#sp');
+ function check(){if(done)return;done=true;T.stop();let n=0;
+  t.q.forEach((x,i)=>{let g;if(x.t=='gap')g=document.querySelector(`[name=q${i}]`).value.trim().toLowerCase();else{const c=document.querySelector(`[name=q${i}]:checked`);g=c?c.value:''}
+   const ok=x.t=='gap'?x.a.includes(g):g===String(x.a);if(ok)n++;const r=$('#r'+i);r.className='res '+(ok?'ok':'no');
+   r.textContent=(ok?'Верно. ':(g?'Неверно. ':'Нет ответа. '))+(x.e||'Ответ: '+ansTxt(x));});
+  const saved=addRes({k:'Reading',id:t.id,title:t.title,s:n,m:t.q.length});
+  $('#sc').innerHTML=`Результат: ${n} из ${t.q.length}<div class="hint" style="font:14px Onest">${saved?'Результат сохранён в профиле.':'<a href="#login">Войдите</a>, чтобы сохранять результаты.'}</div>`;
+  $('#sc').scrollIntoView({block:'nearest'});sp.classList.remove('paused')}
+ T=Timer(t.time*60,$('#tm'),check);T.start();
+ $('#pz').onclick=function(){if(!done)pz(T,this,sp)};$('#chk').onclick=check;$('#rst').onclick=mount},
+write(id){const t=WT.find(x=>x.id==id);if(!t)return;const ed=$('#ed'),k='ie.dr.'+(me()||{n:'guest'}).n+'.'+id,sp=$('#sp');
+ const count=()=>{const n=(ed.value.trim().match(/\S+/g)||[]).length;$('#wc').textContent=`${n} / ${t.min} слов`;$('#wc').className='wc '+(n>=t.min?'ok':'low');return n};
+ ed.value=st.get(k,'');count();ed.oninput=()=>{count();st.set(k,ed.value)};
+ T=Timer(t.time*60,$('#tm'),()=>{ed.readOnly=true;$('#msg').className='res no';$('#msg').textContent='Время вышло. Сдайте работу кнопкой выше.'});T.start();
+ $('#pz').onclick=function(){pz(T,this,sp)};
+ $('#clr').onclick=()=>{if(ed.readOnly)return;ed.value='';st.set(k,'');count()};
+ $('#sv').onclick=()=>{const n=count();T.stop();ed.readOnly=true;const ok=addRes({k:'Writing',id:t.id,title:t.n,s:n,m:t.min});sp.classList.remove('paused');
+  $('#msg').className='res '+(n>=t.min?'ok':'no');$('#msg').innerHTML=`Работа сдана: ${n} слов${n<t.min?` (не хватает ${t.min-n})`:''}. ${ok?'Записано в профиль.':'<a href="#login">Войдите</a>, чтобы сохранять работы.'}`}},
+login(){let adm=false,reg=false;const er=$('#er');
+ const draw=()=>{$('#tu').className=adm?'sec':'';$('#ta').className=adm?'':'sec';$('#lt').textContent=adm?'Вход администратора':reg?'Регистрация ученика':'Вход ученика';$('#go').textContent=reg&&!adm?'Создать аккаунт':'Войти';$('#sw').style.display=adm?'none':'';$('#sw').textContent=reg?'У меня есть аккаунт':'Создать аккаунт';$('#un').parentNode.style.display=adm?'none':'';$('#pw').value='';$('#hn').textContent=adm?'Введите пароль администратора.':'Нет аккаунта? Нажмите «Создать аккаунт».';er.textContent=''};
+ $('#tu').onclick=()=>{adm=false;draw()};$('#ta').onclick=()=>{adm=true;reg=false;draw()};$('#sw').onclick=()=>{reg=!reg;draw()};draw();
+ $('#go').onclick=async()=>{const n=$('#un').value.trim(),p=$('#pw').value,us=st.get('ie.users',[]);
+  if(adm){let ok=false;try{ok=(await sha(p))===ADMIN_H}catch(e){}if(!ok){er.textContent='Неверный пароль администратора.';return}st.set('ie.me',us.find(u=>u.role=='admin').n);location.hash='profile';return}
+  if(n.length<3||p.length<4){er.textContent='Имя от 3 символов, пароль от 4.';return}
+  if(reg){if(us.some(u=>u.n.toLowerCase()==n.toLowerCase())){er.textContent='Такое имя уже занято.';return}us.push({n,p,role:'user'});st.set('ie.users',us)}
+  else if(!us.some(u=>u.n==n&&u.p==p&&u.role==(adm?'admin':'user'))){er.textContent=adm?'Неверные данные администратора.':'Неверное имя или пароль ученика.';return}
+  st.set('ie.me',n);location.hash='profile'}},
+profile(){if(!me())return;$('#out').onclick=()=>{st.set('ie.me','');location.hash='home'};
+ $$('[data-du]').forEach(b=>b.onclick=()=>{st.set('ie.users',st.get('ie.users',[]).filter(u=>u.n!=b.dataset.du));mount()});
+ $$('[data-dt]').forEach(b=>b.onclick=()=>{st.set('ie.ct',st.get('ie.ct',[]).filter(t=>t.id!=b.dataset.dt));mount()});
+ const ad=$('#ad');if(ad)ad.onclick=()=>{const er=$('#ne'),title=$('#nt').value.trim(),p=$('#np').value.split('\n').map(s=>s.trim()).filter(Boolean),q=parseQ($('#nq').value),time=Math.max(1,+$('#nm').value||20);
+  if(!title||!p.length){er.textContent='Укажите название и текст.';return}
+  if(!q.length||q.includes(null)){er.textContent='Проверьте вопросы: строка #'+(q.indexOf(null)+1)+' записана неверно.';return}
+  const a=st.get('ie.ct',[]);a.push({id:'c'+Date.now(),title,time,p,q});st.set('ie.ct',a);mount()}}};
+
+function mount(){
+ T&&T.stop();T=null;const h=(location.hash||'#home').slice(1),[v,...r]=h.split('-'),id=r.join('-'),name=V[v]?v:'home';
+ const split=name=='test'||name=='write';
+ $('#app').className=split?'wide':'';
+ $('#app').innerHTML=V[name](id);
+ const u=me();
+ $('#nav').innerHTML=[['home','Главная'],['reading','Reading'],['writing','Writing']].map(n=>`<a href="#${n[0]}" class="${n[0]==name||(n[0]=='reading'&&name=='test')||(n[0]=='writing'&&name=='write')?'on':''}">${n[1]}</a>`).join('')+(u?`<a class="me ${name=='profile'?'on':''}" href="#profile">👤 ${esc(u.n)}</a>`:`<a class="me" href="#login">Войти</a>`);
+ window.scrollTo(0,0);I[name]&&I[name](id)}
+function xmas(on){document.documentElement.dataset.xmas=on?'on':'off';const b=$('#xt');b.textContent=on?'🎄 Новогодний стиль: вкл':'Новогодний стиль: выкл';b.setAttribute('aria-pressed',on)}
+let XM=st.get('ie.xmas',true);xmas(XM);$('#xt').onclick=()=>{XM=!XM;st.set('ie.xmas',XM);xmas(XM)};
+addEventListener('hashchange',mount);mount();
+</script>
+</body>
+</html>
